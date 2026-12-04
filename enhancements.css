@@ -1,0 +1,41 @@
+/* clairspace — creative layer (loads after all other CSS) */
+:root{--glow:rgba(255,140,40,.22);--bar:linear-gradient(90deg,#7a5c3e,#ff8c28,#e4d6bd)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#scrollBar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--bar);z-index:3000;transition:width .1s}
+#cursorGlow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;
+ background:radial-gradient(circle,var(--glow),transparent 65%);transition:opacity .3s;opacity:0}
+.reveal{opacity:0;translate:0 38px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+.tilt{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.tilt:hover{box-shadow:0 22px 40px rgba(60,35,10,.25)}
+.navbar{backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg-secondary) 82%,transparent)!important}
+h1 em,h2 em,.italic-serif{background:linear-gradient(100deg,#7a5c3e,#ff8c28 60%,#7a5c3e);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.blob.a{width:340px;height:340px;background:#ff8c28;top:8%;right:6%}
+.blob.b{width:280px;height:280px;background:#7a5c3e;bottom:6%;left:4%;animation-delay:-6s}
+@keyframes float{50%{transform:translate(30px,-40px) scale(1.12)}}
+/* ticker */
+.ticker{overflow:hidden;background:#292927;color:#e4d6bd;padding:16px 0;border-block:2px solid #ff8c28;position:relative;z-index:2}
+.ticker-track{display:flex;gap:46px;width:max-content;animation:tick 32s linear infinite;font:600 15px Poppins,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span::after{content:"✦";color:#ff8c28;margin-left:46px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;max-width:1100px;margin:70px auto;padding:0 24px;position:relative;z-index:2}
+.stat{background:var(--card-bg);border:1px solid rgba(122,92,62,.3);border-radius:22px;padding:30px 20px;text-align:center;transition:transform .3s}
+.stat:hover{transform:translateY(-8px) rotate(-1deg)}
+.stat b{display:block;font:700 clamp(34px,5vw,52px) 'Playfair Display',serif;color:#e0640a}
+.stat span{font:500 13px Poppins,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-main)}
+/* filter chips */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 34px;padding:0 20px;position:relative;z-index:2}
+.chip{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--brown);background:transparent;color:var(--text-main);font:600 13px Poppins,sans-serif;cursor:pointer;transition:all .25s}
+.chip:hover,.chip.on{background:var(--brown);color:#fff;transform:translateY(-2px)}
+.project-card.hide{display:none}
+/* back to top */
+#toTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;background:#e0640a;color:#fff;font-size:20px;cursor:pointer;z-index:2500;opacity:0;pointer-events:none;translate:0 20px;transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#toTop.show{opacity:1;pointer-events:auto;translate:0 0}
+#toTop:hover{background:#7a5c3e;transform:scale(1.1)}
+@media(hover:none){#cursorGlow{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}
